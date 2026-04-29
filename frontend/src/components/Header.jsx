@@ -1,25 +1,32 @@
 import React from 'react';
 import { Navbar, Container, Nav } from 'react-bootstrap';
 import { FaShoppingCart, FaUser } from 'react-icons/fa';
+import {LinkContainer} from 'react-router-bootstrap'
 import logo from '../assets/logo.png';
 const Header = () => {
     return (
         <header>
             <Navbar bg="primary" variant="dark" expand="md" collapseOnSelect>
                 <Container>
-                    <Navbar.Brand href="/">
+                    <LinkContainer to="/">
+                    <Navbar.Brand>
                     <img src={logo} alt="FTN Skriptarnica Logo" width="30" height="30" className="d-inline-block align-top me-2" />
                     <span className="fw-bold"> Skriptarnica </span>
                     Fakulteta tehnickih nuka u Novom Sadu</Navbar.Brand>
+                    </LinkContainer>
                     <Navbar.Toggle aria-controls="basic-navbar-nav" />
                     <Navbar.Collapse id="basic-navbar-nav">
                         <Nav className="ms-auto">
-                            <Nav.Link href="/cart">
+                            <LinkContainer to='/'>
+                            <Nav.Link>
                                 <FaShoppingCart /> Korpa
                             </Nav.Link>
-                            <Nav.Link href="/login">
+                            </LinkContainer>
+                            <LinkContainer to='/'>
+                            <Nav.Link>
                                 <FaUser /> Prijava
                             </Nav.Link>
+                            </LinkContainer>
 
                         </Nav>
 
